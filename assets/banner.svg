@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#010806"/><stop offset="1" stop-color="#04180f"/></linearGradient>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#0b8a43" stroke-opacity=".13"/></pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/><rect width="1280" height="640" fill="url(#grid)"/>
+  <g font-family="Consolas,'Courier New',monospace" fill="#19ff7a" fill-opacity=".22" font-size="16">
+    <text x="48" y="64">01001110 01000101 01011000 01010101 01010011 01001110</text>
+    <text x="760" y="588">0x47 0x48 0x4F 0x53 0x54 0x57 0x49 0x52 0x45 0x21</text>
+    <text x="64" y="588">$ ssh root@ghostwire -p 2222</text>
+  </g>
+  <rect x="32" y="32" width="1216" height="576" fill="none" stroke="#19ff7a" stroke-opacity=".5"/>
+  <path d="M32 72V32H72M1208 32H1248V72M32 568V608H72M1208 608H1248V568" stroke="#19ff7a" stroke-width="4" fill="none"/>
+  <g font-family="Consolas,'Courier New',monospace">
+    <text x="640" y="210" text-anchor="middle" font-size="96" font-weight="700" fill="#19ff7a" filter="url(#glow)" letter-spacing="4">NEXUS // GHOSTWIRE</text>
+    <text x="640" y="272" text-anchor="middle" font-size="30" fill="#d6ffe6" letter-spacing="3">A MOVIE-STYLE HACKER INTERFACE</text>
+    <text x="640" y="316" text-anchor="middle" font-size="24" fill="#00e5ff" letter-spacing="2">pure Python · one file · zero dependencies</text>
+  </g>
+  <g font-family="Consolas,'Courier New',monospace" font-size="24" text-anchor="middle">
+    <g><rect x="88" y="370" width="268" height="64" fill="#03150d" stroke="#19ff7a" stroke-opacity=".7"/><text x="222" y="412" fill="#19ff7a">320+ commands</text></g>
+    <g><rect x="376" y="370" width="268" height="64" fill="#03150d" stroke="#19ff7a" stroke-opacity=".7"/><text x="510" y="412" fill="#19ff7a">PIN + FACE login</text></g>
+    <g><rect x="664" y="370" width="268" height="64" fill="#03150d" stroke="#19ff7a" stroke-opacity=".7"/><text x="798" y="412" fill="#19ff7a">Nova AI voice</text></g>
+    <g><rect x="952" y="370" width="240" height="64" fill="#03150d" stroke="#19ff7a" stroke-opacity=".7"/><text x="1072" y="412" fill="#19ff7a">EN / ES</text></g>
+  </g>
+  <g font-family="Consolas,'Courier New',monospace" text-anchor="middle">
+    <rect x="360" y="490" width="560" height="62" fill="#000" stroke="#00e5ff" stroke-opacity=".6"/>
+    <text x="640" y="531" font-size="28" fill="#d6ffe6">&gt; python hacker_ui.py<tspan fill="#19ff7a">_</tspan></text>
+  </g>
+</svg>
