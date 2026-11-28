@@ -174,6 +174,9 @@ Please keep simulated commands harmless: they must print output only, never touc
 
 [MIT](LICENSE)
 
+## Demo
+![NEXUS GHOSTWIRE Demo](assets/demo.gif)
+
 ## Disclaimer
 
 For entertainment and demos. Nothing here attacks, scans or breaks into anything. Do not use it to impersonate real security tooling.
