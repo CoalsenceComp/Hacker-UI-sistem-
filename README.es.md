@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/banner.svg" alt="NEXUS // GHOSTWIRE" width="100%"></p>
 
 <p align="center">
-  <img alt="versión" src="https://img.shields.io/badge/versi%C3%B3n-12.0.0-19ff7a?style=flat-square&labelColor=010806">
+  <img alt="versión" src="https://img.shields.io/badge/versi%C3%B3n-14.0.0-19ff7a?style=flat-square&labelColor=010806">
   <img alt="python" src="https://img.shields.io/badge/python-3-00e5ff?style=flat-square&labelColor=010806">
   <img alt="dependencias" src="https://img.shields.io/badge/dependencias-ninguna%20(solo%20stdlib)-ffd000?style=flat-square&labelColor=010806">
   <img alt="licencia" src="https://img.shields.io/badge/licencia-MIT-d6ffe6?style=flat-square&labelColor=010806">
@@ -40,7 +40,10 @@ python hacker_ui.py --offline  # no toca la red; los paneles usan datos de demos
 
 | | |
 |---|---|
-| **Panel en vivo** | Lluvia matrix, volcado hex, vista de crackeo de contraseñas, globo giratorio con arcos de ataque, espectro, radar, mapa de topología, núcleo del sistema, procesos, registro de eventos, misiones y paneles **NET INTEL** y **THREAT FEED** |
+| **Panel en vivo** | Lluvia matrix, volcado hex, vista de crackeo de contraseñas, globo interactivo con arcos de ataque, espectro, radar, mapa de topología, núcleo del sistema, procesos, registro de eventos, misiones y paneles **NET INTEL** y **THREAT FEED** |
+| **Nova Ultra (v14)** | **Chat de IA** futurista a pantalla completa (`ultra`, `nova ultra`, `Ctrl+N` o clic en el panel NOVA): orbe animado y ondas de voz, pasos de razonamiento visibles, tarjetas, respuestas rápidas, panel lateral en vivo (actividad cerebral, micrófono, sistema, misión, temporizadores, memoria). **Escríbele o háblale** (reconocimiento de voz de Windows, sin instalar nada) y puede responder en voz alta. Su cerebro es un **motor local, sin API y sin internet**: calcula (palabras, %, raíces, bases, primos), convierte unidades, da la hora de cualquier país, cuenta días hasta fechas, conoce 168 países (capital, población, distancias, rankings, comparar), explica más de 110 temas de seguridad/redes/informática, encuentra y ejecuta cualquier comando de NEXUS, recuerda tu nombre/datos/notas/tareas entre sesiones, pone temporizadores y aprende respuestas que le enseñes. Cuando no sabe algo, lo dice |
+| **Globo interactivo (v13)** | 168 países con nombres que aparecen al ampliar, zoom con rueda, arrastrar para girar con inercia, clic para abrir la ficha del país (capital, población, área, hora local, distancia y RTT desde casa), capas, terminador día/noche real y una **vista a pantalla completa con buscador** (`Ctrl+G` o `globe`) |
+| **Efectos al pasar el mouse (v13)** | Todos los paneles reaccionan al mouse: luz que recorre el borde, retícula, anillos, ondas al hacer clic y tooltips por zona (procesos, líneas del log, barras del espectro, blips del radar, nodos de red…) |
 | **Terminal** | **Más de 320 comandos** en 28 categorías de `help`: herramientas ofensivas simuladas, herramientas de red **REALES** de solo lectura, calculadoras y conversores, utilidades cripto, juegos e información de tu equipo. Autocompletado con Tab, historial, selección con ratón, copiar/pegar |
 | **Dos mundos** | `win` pasa al **`cmd` real de Windows**, separado de los comandos de NEXUS. `ssh` abre una shell remota simulada |
 | **Nova** | Compañera tipo IA que narra y conversa. Voz opcional (SAPI de Windows, o voces neuronales con `voz instalar`), en **inglés y español** |
@@ -111,12 +114,15 @@ suben el *trace* de tu misión, bajan tu sigilo, dan XP y lanzan arcos en el glo
 | `F4` | Lanzar intrusión | `F11` | Pantalla completa |
 | `F5` | Minijuego `breach` | `F12` | **Bloquear pantalla** |
 | `F6` | Alternar cmd real de Windows | `Ctrl+↑/↓` | Saltar entre categorías de `help` |
+| `Ctrl+G` | Globo a pantalla completa + buscador | `Ctrl+N` | **Nova Ultra** (chat de IA, texto + voz) |
+| `Ctrl+Espacio` | (dentro de Nova Ultra) micrófono sí/no | `Ctrl+L` | (dentro de Nova Ultra) limpiar chat |
 
 `Ctrl+Inicio/Fin` van al principio/final de la consola, `RePág/AvPág` desplazan, `Ctrl+C` copia la selección (o aborta un comando), `Ctrl+V` pega.
 
 ## Prueba esto
 
 ```text
+ultra          nova ultra     ultra mic      ultra web on
 help           scan           hack           kerberoast
 calc (2+3)^4   totp <secreto> ipcalc 10.1.2.3/20   timer 1m30s café
 theme amber    sound on       voice on       lang es
@@ -150,8 +156,31 @@ En la salida existen además `>` título y filas `=Clave|Valor`. Marcadores: `{t
 y `{?a|b|c}` elige una alternativa al azar. Para el español, añade los textos en inglés a `TRANS_ES`.
 Categorías: `ad web wifi cloud mal blue osint ics coin ai sys`.
 
+## Nova Ultra (v14)
+
+```text
+ultra                 abre el chat de IA a pantalla completa (Esc cierra, Ctrl+N alterna)
+ultra mic             comprueba el reconocimiento de voz: motor + idiomas instalados
+ultra web on|off      búsqueda online opcional (Wikipedia pública, sin clave, marcada [WEB])
+ultra memory|forget   muestra o borra lo que Nova recuerda
+```
+
+Cosas que decirle (español o inglés, te sigue): `cuánto es doce por siete`, `15% de 240`, `convierte 10 km a millas`,
+`hora en Japón`, `días para navidad`, `distancia entre Cuba y Japón`, `top 5 países más poblados`, `qué es el phishing`,
+`ejecuta scan 10.0.0.5`, `cómo puedo crackear una contraseña`, `recuerda que mi gato se llama Luna`, `tarea: comprar café`, `temporizador 5 minutos`,
+`cuando diga marco responde polo`, `genera contraseña de 20`, `sha256 de "hola"`, `morse de SOS`, `elige entre pizza o sushi`.
+
+**La entrada de voz** usa el reconocedor integrado de Windows (`System.Speech`) vía PowerShell, así que no se instala nada. Necesita un reconocedor
+para tu idioma (Configuración → Hora e idioma → Idioma → añade el idioma → *Reconocimiento de voz*); `ultra mic` muestra cuáles tienes.
+En otros sistemas usa el paquete opcional `speech_recognition` si está instalado; escribir siempre funciona.
+Modos: **1×** (una frase por clic) o **AUTO** (manos libres); el micrófono se silencia mientras Nova habla.
+
+> Nota honesta: Nova Ultra **no** es un modelo de lenguaje neuronal. Es reglas + búsqueda + cálculo + memoria, hecha para sentirse lista dentro de lo que sabe y admitir lo que no sabe. Por dentro está estructurada para poder enchufarle un modelo/API real en el futuro.
+
 ## Historial de versiones
 
+- **v14** – **Nova Ultra**: chat de IA futurista a pantalla completa con texto **y voz**, razonamiento visible, tarjetas, panel lateral, memoria persistente, temporizadores, ejecución de comandos dentro del chat y un cerebro local sin API (cálculo, unidades, hora, 168 países, 110+ temas, buscador de comandos, «enséñame»). Nuevo: `ultra`, `nova ultra`, `Ctrl+N`, `ultra mic|web|memory|forget`.
+- **v13** – **Renovación de interfaz**: efectos dinámicos al pasar el mouse en todos los paneles, teclas del pie clicables, globo orbital rehecho (168 países en ES/EN, zoom, arrastre, fichas, capas, día/noche real) y vista ampliada con buscador (`Ctrl+G`, `globe`, `globe list|info|near|dist|regions`). Los datos de países son aproximados y sin conexión.
 - **v12** – **+200 comandos**: 71 herramientas REALES sin red (calculadora, conversores de unidades y bases, TOTP, decodificador JWT, ipcalc/subnet, temporizadores, calendarios, analizador de contraseñas…) y 129 simuladas (Active Directory, web, inalámbrico/físico, cloud/DevOps, malware y forense, blue team, OSINT, ICS/radio, economía cripto, seguridad de IA, juguetes de sistema). Totalmente traducido (`lang es`).
 - **v11.5** – Pantalla de login: PIN de 5 dígitos + reconocimiento facial opcional (cámara o Windows Hello), `security`, `lock`, F12; salto rápido entre categorías en la consola (`Ctrl+↑/↓`).
 - **v11** – Inglés por defecto; `lang es` traduce todo, incluida Nova.
@@ -161,7 +190,7 @@ Categorías: `ad web wifi cloud mal blue osint ics coin ai sys`.
 
 ## Estado y límites conocidos
 
-Desarrollado y probado con arneses simulados. **El registro por cámara, Windows Hello y la reproducción de audio no se han
+Desarrollado y probado con arneses simulados. **El registro por cámara, Windows Hello, la reproducción de audio y (v14) el reconocimiento de voz del micrófono no se han
 verificado en hardware real con Windows**: por favor [abre un issue](../../issues) si algo falla. La voz neuronal y la instalación del módulo facial necesitan internet una vez.
 
 ## Contribuir
