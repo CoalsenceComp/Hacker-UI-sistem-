@@ -1,8 +1,7 @@
-[README.md](https://github.com/user-attachments/files/35551834/README.md)
 <p align="center"><img src="assets/banner.svg" alt="NEXUS // GHOSTWIRE" width="100%"></p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-12.0.0-19ff7a?style=flat-square&labelColor=010806">
+  <img alt="version" src="https://img.shields.io/badge/version-14.0.0-19ff7a?style=flat-square&labelColor=010806">
   <img alt="python" src="https://img.shields.io/badge/python-3-00e5ff?style=flat-square&labelColor=010806">
   <img alt="dependencies" src="https://img.shields.io/badge/dependencies-none%20(stdlib%20only)-ffd000?style=flat-square&labelColor=010806">
   <img alt="license" src="https://img.shields.io/badge/license-MIT-d6ffe6?style=flat-square&labelColor=010806">
@@ -41,7 +40,10 @@ python hacker_ui.py --offline  # never touches the network; panels use demo data
 
 | | |
 |---|---|
-| **Live dashboard** | Matrix rain, hex dump, password-cracker view, rotating globe with attack arcs, spectrum, radar, topology map, system core, processes, log feed, missions, **NET INTEL** and **THREAT FEED** panels |
+| **Live dashboard** | Matrix rain, hex dump, password-cracker view, interactive globe with attack arcs, spectrum, radar, topology map, system core, processes, log feed, missions, **NET INTEL** and **THREAT FEED** panels |
+| **Nova Ultra (v14)** | A full-screen, futuristic **AI chat** (`ultra`, `nova ultra`, `Ctrl+N`, or click the NOVA panel): animated orb and waveform, visible reasoning steps, cards, quick-reply chips, a live side panel (brain activity, mic, system, mission, timers, memory). **Type or talk** to it (Windows speech recognition, no install) and it can answer aloud. Its brain is a **local engine, no API and no internet**: it calculates (words, %, roots, bases, primes), converts units, tells the time in any country, counts days to dates, knows 168 countries (capital, population, distances, rankings, compare), explains 110+ security/network/computing topics, finds and runs any of the NEXUS commands, remembers your name/facts/notes/tasks between sessions, sets timers, and can learn answers you teach it. When it doesn't know, it says so |
+| **Interactive globe (v13)** | 168 countries with names that appear as you zoom, wheel zoom, drag-to-rotate with inertia, click for a country card (capital, population, area, local time, distance and RTT from home), layer toggles, real day/night terminator, and a **full-window view with country search** (`Ctrl+G` or `globe`) |
+| **Hover effects (v13)** | Every panel reacts to the mouse: border chase light, crosshair, rings, click ripples and per-zone tooltips (processes, log lines, spectrum bars, radar blips, network nodes…) |
 | **Terminal** | **320+ commands** in 28 `help` categories: simulated offensive tools, **REAL** read-only network tools, calculators and converters, crypto utilities, games, info about your machine. Tab completion, history, mouse selection, copy/paste |
 | **Two worlds** | `win` switches to the **real Windows `cmd`**, kept separate from NEXUS commands. `ssh` opens a simulated remote shell |
 | **Nova** | AI-style companion that narrates and chats. Optional voice (Windows SAPI, or neural voices via `voice install`), **English and Spanish** |
@@ -112,12 +114,15 @@ raise the *trace* of your mission, lower your stealth, give XP and fire arcs on 
 | `F4` | Launch intrusion | `F11` | Fullscreen |
 | `F5` | `breach` mini-game | `F12` | **Lock screen** |
 | `F6` | Toggle real Windows cmd | `Ctrl+↑/↓` | Jump between `help` categories |
+| `Ctrl+G` | Full-window globe + country search | `Ctrl+N` | **Nova Ultra** (AI chat, text + voice) |
+| `Ctrl+Space` | (inside Nova Ultra) microphone on/off | `Ctrl+L` | (inside Nova Ultra) clear chat |
 
 `Ctrl+Home/End` jump to the top/bottom of the console, `PgUp/PgDn` scroll, `Ctrl+C` copies a selection (or aborts a command), `Ctrl+V` pastes.
 
 ## Try these
 
 ```text
+ultra          nova ultra     ultra mic      ultra web on
 help           scan           hack           kerberoast
 calc (2+3)^4   totp <secret>  ipcalc 10.1.2.3/20   timer 1m30s coffee
 theme amber    sound on       voice on       lang es
@@ -151,8 +156,31 @@ Output prefixes add `>` heading and `=Key|Value` rows. Placeholders: `{tgt} {ip}
 and `{?a|b|c}` picks a random alternative. For Spanish, add the English strings to `TRANS_ES`.
 Categories are `ad web wifi cloud mal blue osint ics coin ai sys`.
 
+## Nova Ultra (v14)
+
+```text
+ultra                 open the full-screen AI chat (Esc closes, Ctrl+N toggles)
+ultra mic             check speech recognition: backend + installed languages
+ultra web on|off      optional online lookup (public Wikipedia, no key, marked [WEB])
+ultra memory|forget   show or wipe what Nova remembers
+```
+
+Things to say (English or Spanish, it follows you): `what is twelve times seven`, `15% of 240`, `convert 10 km to miles`,
+`time in Japan`, `days until christmas`, `distance between Cuba and Japan`, `top 5 most populated countries`, `what is phishing`,
+`run scan 10.0.0.5`, `how do I crack a password`, `remember that my cat is Luna`, `todo: buy coffee`, `timer 5 minutes`,
+`when I say marco answer polo`, `generate password 20`, `sha256 of "hello"`, `morse of SOS`, `choose between pizza or sushi`.
+
+**Voice input** uses the Windows built-in recognizer (`System.Speech`) through PowerShell, so nothing extra is installed. It needs a speech
+recognizer for your language (Settings → Time & language → Language → add the language → *Speech recognition*); `ultra mic` shows which
+ones you have. On other systems it uses the optional `speech_recognition` package if installed; typing always works.
+Modes: **1×** (one phrase per click) or **AUTO** (hands-free); the mic is muted while Nova speaks.
+
+> Honest note: Nova Ultra is **not** a neural language model. It is rules + retrieval + computation + memory, built to feel smart inside what it knows and to admit what it doesn't. The internals are structured so a real model/API can be plugged in later.
+
 ## Version history
 
+- **v14** – **Nova Ultra**: full-screen futuristic AI chat with text **and voice**, visible reasoning, cards, side panel, persistent memory, timers, command execution inside the chat, and a local no-API brain (math, units, time, 168 countries, 110+ topics, command finder, teach-me). New: `ultra`, `nova ultra`, `Ctrl+N`, `ultra mic|web|memory|forget`.
+- **v13** – **Interface overhaul**: dynamic hover effects on every panel, clickable footer keys, a rebuilt orbital globe (168 countries in EN/ES, zoom, drag, country cards, layers, real day/night) with a full-window searchable view (`Ctrl+G`, `globe`, `globe list|info|near|dist|regions`). Country data is approximate and offline.
 - **v12** – **+200 commands**: 71 REAL offline tools (calculator, unit/base converters, TOTP, JWT decoder, ipcalc/subnet, timers, calendars, password checker…) and 129 simulated ones (Active Directory, web, wireless/physical, cloud/DevOps, malware & forensics, blue team, OSINT, ICS/radio, crypto economy, AI security, system toys). Fully translated (`lang es`).
 - **v11.5** – Login screen: 5-digit PIN + optional face recognition (camera or Windows Hello), `security`, `lock`, F12; fast category jumping in the console (`Ctrl+↑/↓`).
 - **v11** – English by default; `lang es` translates everything, Nova included.
@@ -162,7 +190,7 @@ Categories are `ad web wifi cloud mal blue osint ics coin ai sys`.
 
 ## Status & known limits
 
-Developed and tested with simulated (stubbed) harnesses. **Camera enrollment, Windows Hello and audio playback have not been
+Developed and tested with simulated (stubbed) harnesses. **Camera enrollment, Windows Hello, audio playback and (v14) microphone speech recognition have not been
 verified on real Windows hardware**: please [open an issue](../../issues) if something misbehaves. Voice and face-module installs need internet once.
 
 ## Contributing
@@ -173,10 +201,6 @@ Please keep simulated commands harmless: they must print output only, never touc
 ## License
 
 [MIT](LICENSE)
-
-## Demo
-
-![NEXUS GHOSTWIRE Demo](assets/demo.gif)
 
 ## Disclaimer
 
